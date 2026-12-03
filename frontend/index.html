@@ -1,1 +1,64 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tennis Stats</title><link rel="stylesheet" href="style.css"><header><h1>🎾 TENNIS <span>STATS</span></h1><nav><a href="https://football-stats-1kg8.onrender.com/">⚽ Football</a><a href="https://basket-stats-9s1.pages.dev/">🏀 Basket</a><a href="https://hockey-stats.pages.dev/">🏒 Hockey</a><a aria-current="page" href="./">🎾 Tennis</a></nav></header><main><p class="eyebrow">TABLEAU DE BORD • TENNIS</p><h2>Matchs à venir</h2><p id="status" role="status">Chargement…</p><section class="filters"><select id="tour"><option value="">Tous les circuits</option><option>ATP</option><option>WTA</option><option>Challenger</option><option>ITF</option></select><select id="surface"><option value="">Toutes surfaces</option></select><input id="search" placeholder="Joueur ou tournoi" aria-label="Recherche"><select id="n"><option>20</option><option>10</option><option>5</option></select></section><div id="matches"></div><section id="comparison"></section></main><footer>Statistiques historiques, sans garantie de résultat. Données selon disponibilité API.</footer><script src="config.js"></script><script src="script.js"></script></html>
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tennis Stats</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="logo.png" alt="Tennis Stats"
+           style="width:280px; max-width:90%; height:auto;">
+    </div>
+
+    <nav>
+      <a href="https://football-stats-1kg8.onrender.com/">⚽ Football</a>
+      <a href="https://basket-stats-9s1.pages.dev/">🏀 Basket</a>
+      <a href="https://hockey-stats.pages.dev/">🏒 Hockey</a>
+      <a aria-current="page" href="./">🎾 Tennis</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">TABLEAU DE BORD • TENNIS</p>
+    <h2>Matchs à venir</h2>
+    <p id="status" role="status">Chargement…</p>
+
+    <section class="filters">
+      <select id="tour">
+        <option value="">Tous les circuits</option>
+        <option>ATP</option>
+        <option>WTA</option>
+        <option>Challenger</option>
+        <option>ITF</option>
+      </select>
+
+      <select id="surface">
+        <option value="">Toutes surfaces</option>
+      </select>
+
+      <input id="search" placeholder="Joueur ou tournoi" aria-label="Recherche">
+
+      <select id="n">
+        <option>20</option>
+        <option>10</option>
+        <option>5</option>
+      </select>
+    </section>
+
+    <div id="matches"></div>
+    <section id="comparison"></section>
+  </main>
+
+  <footer>
+    Statistiques historiques, sans garantie de résultat.
+    Données selon disponibilité API.
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
