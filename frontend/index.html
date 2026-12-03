@@ -1,64 +1,225 @@
  <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tennis Stats</title>
-  <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="style.css">
+  <title>Tennis Stats V1.0</title>
+  <link rel="icon" type="image/png" href="./logo.png?v=3">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
+
 <body>
-  <header>
-    <div style="text-align:center; margin-bottom:20px;">
-      <img src="logo.png" alt="Tennis Stats"
-           style="width:280px; max-width:90%; height:auto;">
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brand-logo"
+         src="./logo.png?v=3"
+         alt="Tennis Stats">
+
+    <div class="brand-text">
+      <h1>Tennis Stats <span class="version">V1.0</span></h1>
+      <p>Tendances statistiques du tennis international</p>
+    </div>
+  </div>
+
+  <div id="status" class="status" role="status">
+    ⏳ Récupération des données...
+  </div>
+</header>
+
+<section class="hero">
+  <h2>
+    Trouvez les meilleures tendances<br>
+    des prochains matchs 🎾
+  </h2>
+
+  <p>
+    Des statistiques simples et claires pour mieux
+    comprendre les matchs.
+  </p>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="step-icon">📊</span>
+      <div>
+        <strong><b>1</b> Choisissez une statistique</strong>
+        <small>Jeux, sets, tie-breaks et aces</small>
+      </div>
     </div>
 
-    <nav>
-      <a href="https://football-stats-1kg8.onrender.com/">⚽ Football</a>
-      <a href="https://basket-stats-9s1.pages.dev/">🏀 Basket</a>
-      <a href="https://hockey-stats.pages.dev/">🏒 Hockey</a>
-      <a aria-current="page" href="./">🎾 Tennis</a>
-    </nav>
-  </header>
+    <div class="step">
+      <span class="step-icon">🏆</span>
+      <div>
+        <strong><b>2</b> Consultez les matchs</strong>
+        <small>Retrouvez les prochaines rencontres</small>
+      </div>
+    </div>
 
-  <main>
-    <p class="eyebrow">TABLEAU DE BORD • TENNIS</p>
-    <h2>Matchs à venir</h2>
-    <p id="status" role="status">Chargement…</p>
+    <div class="step">
+      <span class="step-icon">☷</span>
+      <div>
+        <strong><b>3</b> Voir les détails</strong>
+        <small>Comparez les deux joueurs</small>
+      </div>
+    </div>
 
-    <section class="filters">
-      <select id="tour">
-        <option value="">Tous les circuits</option>
-        <option>ATP</option>
-        <option>WTA</option>
-        <option>Challenger</option>
-        <option>ITF</option>
-      </select>
+  </div>
+</section>
 
-      <select id="surface">
-        <option value="">Toutes surfaces</option>
-      </select>
+<main class="container">
 
-      <input id="search" placeholder="Joueur ou tournoi" aria-label="Recherche">
+  <nav class="navigation">
 
-      <select id="n">
-        <option>20</option>
-        <option>10</option>
-        <option>5</option>
-      </select>
+    <div class="nav-left">
+      <button id="home-btn" class="nav-button active">
+        🏠 Accueil et Top 10
+      </button>
+
+      <button id="results-btn" class="nav-button">
+        📊 Suivi des résultats
+      </button>
+    </div>
+
+    <div class="nav-right">
+
+      <button id="help-btn" class="nav-button">
+        ⓘ Comment ça marche ?
+      </button>
+
+      <a class="nav-button football"
+         href="https://football-stats-1kg8.onrender.com/">
+        ⚽ Football Stats
+      </a>
+
+      <a class="nav-button basket"
+         href="https://basket-stats-9s1.pages.dev/">
+        🏀 Basket Stats
+      </a>
+
+      <a class="nav-button hockey"
+         href="https://hockey-stats.pages.dev/">
+        🏒 Hockey Stats
+      </a>
+
+    </div>
+
+  </nav>
+
+  <section id="home-panel">
+
+    <section class="panel filters">
+
+      <div class="field">
+        <label for="tour">Circuit</label>
+        <select id="tour">
+          <option value="">Tous les circuits</option>
+          <option value="atp">ATP</option>
+          <option value="wta">WTA</option>
+          <option value="challenger">Challenger</option>
+          <option value="itf">ITF</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="surface">Surface</label>
+        <select id="surface">
+          <option value="">Toutes les surfaces</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="n">Historique des joueurs</label>
+        <select id="n">
+          <option value="20">20 derniers matchs</option>
+          <option value="10">10 derniers matchs</option>
+          <option value="5">5 derniers matchs</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="search">Recherche</label>
+        <input id="search"
+               placeholder="Joueur ou tournoi">
+      </div>
+
     </section>
 
-    <div id="matches"></div>
-    <section id="comparison"></section>
-  </main>
+    <section class="panel">
+      <h2>🏆 Top 10 des tendances</h2>
+      <p class="muted">
+        Le classement automatique sera disponible
+        après activation du moteur de tendances.
+      </p>
+    </section>
 
-  <footer>
-    Statistiques historiques, sans garantie de résultat.
+    <section class="panel">
+      <div class="section-heading">
+        <h2>🎾 Matchs à venir</h2>
+        <span id="match-count" class="count">0 match</span>
+      </div>
+
+      <div id="matches"></div>
+    </section>
+
+    <section id="comparison" class="panel" hidden></section>
+
+  </section>
+
+  <section id="results-panel" class="panel" hidden>
+    <h2>📊 Suivi des résultats</h2>
+    <p class="muted">
+      Le suivi automatique des tendances et des
+      résultats sera disponible prochainement.
+    </p>
+  </section>
+
+  <section id="help-panel" class="panel" hidden>
+    <h2>ⓘ Comment ça marche ?</h2>
+
+    <p>
+      Tennis Stats analyse les historiques des joueurs
+      afin de présenter leurs tendances statistiques.
+    </p>
+
+    <p>
+      Sélectionnez un circuit, une surface et une
+      période de 5, 10 ou 20 matchs.
+    </p>
+
+    <p>
+      Cliquez sur « Comparer les joueurs » pour
+      consulter leurs statistiques détaillées.
+    </p>
+
+    <p>
+      Les données sont actualisées automatiquement
+      selon les disponibilités de notre API.
+    </p>
+
+    <p>
+      Les statistiques historiques ne garantissent
+      jamais les résultats futurs.
+    </p>
+
+    <button id="close-help" class="primary-button">
+      Retour à l'accueil
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <strong>Tennis Stats V1.0</strong>
+  <p>Statistiques du tennis international</p>
+  <small>
     Données selon disponibilité API.
-  </footer>
+    Aucune garantie de résultat.
+  </small>
+</footer>
 
-  <script src="config.js"></script>
-  <script src="script.js"></script>
+<script src="config.js"></script>
+<script src="script.js?v=3"></script>
+
 </body>
 </html>
