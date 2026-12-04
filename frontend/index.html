@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tennis Stats V1.0</title>
+  <title>Tennis Stats V2.0</title>
   <link rel="icon" type="image/png" href="./logo.png?v=3">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <!-- Mise à jour interface Tennis Stats -->
 <body>
@@ -17,7 +17,7 @@
          alt="Tennis Stats">
 
     <div class="brand-text">
-      <h1>Tennis Stats <span class="version">V1.0</span></h1>
+      <h1>Tennis Stats <span class="version">V2.0</span></h1>
       <p>Tendances statistiques du tennis international</p>
     </div>
   </div>
@@ -44,7 +44,7 @@
       <span class="step-icon">📊</span>
       <div>
         <strong><b>1</b> Choisissez une statistique</strong>
-        <small>Jeux, sets, tie-breaks et aces</small>
+        <small>Jeux, sets et tie-breaks</small>
       </div>
     </div>
 
@@ -147,10 +147,7 @@
 
     <section class="panel">
       <h2>🏆 Top 10 des tendances</h2>
-      <p class="muted">
-        Le classement automatique sera disponible
-        après activation du moteur de tendances.
-      </p>
+      <div class="filters"><label>Statistique <select id="market"><option value="games">Total jeux</option><option value="first">Premier set</option><option value="second">Deuxième set</option><option value="sets">Total sets</option><option value="tie">Tie-break</option></select></label><label>Seuil <select id="line"></select></label><label>Sens <select id="direction"><option value="over">Plus de / Oui</option><option value="under">Moins de / Non</option></select></label></div><p class="muted">Or : les deux fréquences atteignent 75 %. Fréquences historiques, pas probabilités.</p><div id="top"></div>
     </section>
 
     <section class="panel">
@@ -168,10 +165,7 @@
 
   <section id="results-panel" class="panel" hidden>
     <h2>📊 Suivi des résultats</h2>
-    <p class="muted">
-      Le suivi automatique des tendances et des
-      résultats sera disponible prochainement.
-    </p>
+<p>Suivi des tendances enregistrées avant match (20 derniers matchs, toutes surfaces).</p><div id="tracking"></div>
   </section>
 
   <section id="help-panel" class="panel" hidden>
@@ -210,7 +204,7 @@
 </main>
 
 <footer>
-  <strong>Tennis Stats V1.0</strong>
+  <strong>Tennis Stats V2.0</strong>
   <p>Statistiques du tennis international</p>
   <small>
     Données selon disponibilité API.
@@ -219,7 +213,7 @@
 </footer>
 
 <script src="config.js"></script>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 
 </body>
 </html>

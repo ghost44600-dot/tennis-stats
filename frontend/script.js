@@ -420,3 +420,14 @@ async function loadMatches() {
 }
 
 loadMatches();
+
+const markets={games:[18.5,20.5,22.5,24.5,26.5],first:[8.5,9.5,10.5,12.5],second:[8.5,9.5,10.5,12.5],sets:[2.5],tie:[0.5]};
+let trendsVersion=0, trendRows=[];
+function renderTop(){
+ const rows=trendRows.filter(r=>r.market===$('market').value && r.line===Number($('line').value) && r.direction===$('direction').value && (!$('tour').value || getCircuit(r)===$('tour').value) && normalize([r.player1_name,r.player2_name,r.tournament].join(' ')).includes(normalize($('search').value))).sort((a,b)=>b.strength-a.strength).slice(0,10);
+ $('top').innerHTML=rows.length?rows.map((r,i)=>`<article class="match-card ${r.strength>=75?'gold-trend':''}"><strong>${i+1}. ${esc(r.player1_name)} – ${esc(r.player2_name)}</strong><p>${esc(r.tournament)} · ${esc(formatDate(r.match_date))}</p><p>${r.p1}% (${r.n1} matchs) / ${r.p2}% (${r.n2} matchs) · minimum ${r.strength}%</p></article>`).join(''):'Aucune tendance avec suffisamment de données.';
+}
+function setLines(){ $('line').replaceChildren(...markets[$('market').value].map(v=>new Option(String(v).replace('.',','),v))); renderTop(); }
+async function loadTrends(){const v=++trendsVersion; $('top').textContent='Chargement…';try{const rows=await api('/api/trends?'+new URLSearchParams({n:$('n').value,surface:$('surface').value}));if(v!==trendsVersion)return;trendRows=rows;renderTop();}catch(e){if(v===trendsVersion)$('top').textContent='Tendances indisponibles.';}}
+async function loadTracking(){ $('tracking').textContent='Chargement…';try{const rows=await api('/api/tracking');const won=rows.filter(r=>r.status==='won').length,lost=rows.filter(r=>r.status==='lost').length;const labels={won:'Gagné',lost:'Perdu',pending:'En attente',void:'Annulé'}; $('tracking').innerHTML=`<p><strong>${won} gagnés / ${lost} perdus · ${won+lost?Math.round(100*won/(won+lost))+' %':'—'}</strong> (500 derniers enregistrements maximum)</p>`+rows.map(({payload:r,status,score})=>`<article class="match-card"><strong>${esc(r.player1_name)} – ${esc(r.player2_name)}</strong><p>${esc(r.market)} · ${esc(r.direction==='over'?'Plus de / Oui':'Moins de / Non')} ${esc(r.line)} · ${esc(score)}</p><p class="${status==='won'?'win':status==='lost'?'loss':''}">${esc(labels[status])}</p></article>`).join('');}catch(e){$('tracking').textContent='Suivi indisponible.';}}
+$('market').addEventListener('change',setLines);for(const id of ['line','direction','tour','search'])$(id).addEventListener('input',renderTop);for(const id of ['n','surface'])$(id).addEventListener('change',loadTrends);$('results-btn').addEventListener('click',loadTracking);setLines();loadTrends();

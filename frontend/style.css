@@ -518,3 +518,5 @@ footer p {
     flex-wrap: wrap;
   }
 }
+.gold-trend {border:2px solid #c9a227 !important; background:rgba(201,162,39,.08);}
+#top,#tracking {display:grid;gap:12px;}
