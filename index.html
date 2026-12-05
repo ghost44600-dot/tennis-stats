@@ -1,0 +1,204 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Statistiques du tennis, tendances historiques, comparaison des joueurs et suivi des résultats."><title>Tennis Stats V7.2</title>
+  <link rel="icon" type="image/png" href="./logo.png?v=3">
+  <link rel="stylesheet" href="style.css?v=72">
+</head>
+<!-- Mise à jour interface Tennis Stats -->
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="brand-logo"
+         src="./logo.png?v=3"
+         alt="Tennis Stats">
+
+    <div class="brand-text">
+      <h1>Tennis Stats <span class="version">V7.2</span></h1>
+      <p>Tendances statistiques du tennis international</p>
+    </div>
+  </div>
+
+  <div id="status" class="status" role="status">
+    ⏳ Récupération des données...
+  </div>
+</header><nav class="sports-nav" aria-label="Sports"><a href="https://football-stats-1kg8.onrender.com/">⚽ Football</a><a href="https://basket-stats-9s1.pages.dev/">🏀 Basket</a><a href="./" aria-current="page">🎾 Tennis</a><a href="https://hockey-stats.pages.dev/">🏒 Hockey</a><span>🏉 Rugby <small>Prochainement</small></span><span>🤾 Handball <small>Prochainement</small></span></nav>
+
+<section class="hero">
+  <h2>
+    Trouvez les meilleures tendances<br>
+    des prochains matchs 🎾
+  </h2>
+
+  <p>
+    Des statistiques simples et claires pour mieux
+    comprendre les matchs.
+  </p>
+
+  <div class="steps">
+
+    <div class="step">
+      <span class="step-icon">📊</span>
+      <div>
+        <strong><b>1</b> Choisissez une statistique</strong>
+        <small>Jeux, sets et tie-breaks</small>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-icon">🏆</span>
+      <div>
+        <strong><b>2</b> Consultez les matchs</strong>
+        <small>Retrouvez les prochaines rencontres</small>
+      </div>
+    </div>
+
+    <div class="step">
+      <span class="step-icon">☷</span>
+      <div>
+        <strong><b>3</b> Voir les détails</strong>
+        <small>Comparez les deux joueurs</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<main class="container">
+
+  <nav class="navigation">
+
+    <div class="nav-left">
+      <button id="home-btn" class="nav-button active">
+        🏠 Accueil et Top 10
+      </button>
+
+      <button id="results-btn" class="nav-button">
+        📊 Suivi des résultats
+      </button>
+    </div>
+
+    <div class="nav-right">
+
+      <button id="help-btn" class="nav-button">
+        ⓘ Comment ça marche ?
+      </button>
+
+    </div>
+
+  </nav><aside class="manual-ad" data-position="navigation" hidden aria-label="Publicité"><small>Publicité</small></aside>
+  <section id="home-panel">
+<div class="stats"><div>Matchs <b id="stat-matches">0</b></div><div>Circuits <b id="stat-tours">0</b></div><div>Joueurs <b id="stat-players">0</b></div><div>Historique <b id="stat-n">20</b></div></div>
+
+    <section class="panel filters">
+
+      <div class="field">
+        <label for="tour">Circuit</label>
+        <select id="tour">
+          <option value="">Tous les circuits</option>
+          <option value="atp">ATP</option>
+          <option value="wta">WTA</option>
+          <option value="challenger">Challenger</option>
+          <option value="itf">ITF</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="surface">Surface</label>
+        <select id="surface">
+          <option value="">Toutes les surfaces</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="n">Historique des joueurs</label>
+        <select id="n">
+          <option value="20">20 derniers matchs</option>
+          <option value="10">10 derniers matchs</option>
+          <option value="5">5 derniers matchs</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="search">Recherche</label>
+        <input id="search"
+               placeholder="Joueur ou tournoi">
+      </div>
+
+    </section>
+
+    <section class="panel">
+      <h2>🏆 Top 10 des tendances</h2>
+      <div class="filters"><label>Statistique <select id="market"><option value="games">Total jeux</option><option value="first">Premier set</option><option value="second">Deuxième set</option><option value="sets">Total sets</option><option value="tie">Tie-break</option></select></label><label>Seuil <select id="line"></select></label><label>Sens <select id="direction"><option value="over">Plus de / Oui</option><option value="under">Moins de / Non</option></select></label></div><p class="muted">Or : les deux fréquences atteignent 75 %. Fréquences historiques, pas probabilités.</p><div id="top"></div>
+    </section>
+
+    <div class="layout"><section class="panel match-panel">
+      <div class="section-heading">
+        <h2>🎾 Matchs à venir</h2>
+        <span id="match-count" class="count">0 match</span>
+      </div>
+
+      <div id="matches" tabindex="0" role="region" aria-label="Liste défilante des matchs"></div>
+    </section>
+
+    <section class="panel comparison-panel"><div id="comparison"><h2>📊 Comparateur des joueurs</h2><p class="muted">Sélectionnez un match pour comparer les joueurs.</p></div><aside class="manual-ad" data-position="comparison" hidden aria-label="Publicité"><small>Publicité</small></aside></section></div>
+
+  </section>
+
+  <section id="results-panel" class="panel" hidden>
+    <h2>📊 Suivi des résultats</h2>
+<p>Suivi des tendances enregistrées avant match (20 derniers matchs, toutes surfaces).</p><div id="tracking"></div>
+  </section>
+
+  <section id="help-panel" class="panel" hidden>
+    <h2>ⓘ Comment ça marche ?</h2>
+
+    <p>
+      Tennis Stats analyse les historiques des joueurs
+      afin de présenter leurs tendances statistiques.
+    </p>
+
+    <p>
+      Sélectionnez un circuit, une surface et une
+      période de 5, 10 ou 20 matchs.
+    </p>
+
+    <p>
+      Cliquez sur « Comparer les joueurs » pour
+      consulter leurs statistiques détaillées.
+    </p>
+
+    <p>
+      Les données sont actualisées automatiquement
+      selon les disponibilités de notre API.
+    </p>
+
+    <p>
+      Les statistiques historiques ne garantissent
+      jamais les résultats futurs.
+    </p>
+
+    <button id="close-help" class="primary-button">
+      Retour à l'accueil
+    </button>
+  </section>
+
+<aside class="manual-ad" data-position="before-journal" hidden aria-label="Publicité"><small>Publicité</small></aside><section class="education"><h2>📊 Le journal statistique</h2><p>Observations et dossiers Tennis Stats. Le Top 10 présente les fréquences historiques les plus élevées pour le critère choisi, et non des probabilités de victoire.</p><button class="nav-button" id="journal-results">Consulter le suivi des résultats</button></section><aside class="manual-ad" data-position="before-beginner" hidden aria-label="Publicité"><small>Publicité</small></aside><section class="education"><h2>🎓 Espace Débutant</h2><p>Comprendre les statistiques du tennis.</p><div class="beginner-grid"><details><summary>Total de jeux</summary><p>Un score de 6–4, 6–3 représente 19 jeux. Plus de 18,5 jeux est réalisé, mais pas plus de 20,5.</p></details><details><summary>Premier et deuxième set</summary><p>Un set gagné 7–5 comporte 12 jeux. Chaque set est analysé séparément.</p></details><details><summary>Total de sets</summary><p>Un match terminé 2–1 comporte trois sets. Le format du tournoi doit être pris en compte.</p></details><details><summary>Tie-break</summary><p>Un tie-break départage généralement les joueurs à 6–6, selon les règles du tournoi.</p></details><details><summary>Surfaces</summary><p>Dur, terre battue et gazon peuvent produire des tendances différentes. Filtrez les historiques par surface.</p></details><details><summary>Historique et Top 10</summary><p>Comparez 5, 10 ou 20 matchs. Une fréquence de 75 % sur quatre observations ne garantit aucun résultat futur.</p></details><details><summary>Aces et doubles fautes</summary><p>Un ace est un service gagnant non touché. Une double faute fait perdre le point au serveur.</p></details><details><summary>Suivi des résultats</summary><p>Les tendances enregistrées avant match sont vérifiées après la rencontre. Les résultats passés ne garantissent pas les suivants.</p></details></div></section></main>
+
+<footer>
+  <strong>Tennis Stats V7.2</strong>
+  <p>Statistiques du tennis international</p>
+  <small>
+    Données selon disponibilité API.
+    Aucune garantie de résultat.
+  </small>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js?v=72"></script>
+
+</body>
+</html>
