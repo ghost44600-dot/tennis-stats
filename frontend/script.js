@@ -149,6 +149,10 @@ function render() {
     filtered.length + ' match' +
     (filtered.length > 1 ? 's' : '');
 
+  $('stat-matches').textContent=filtered.length;
+  $('stat-tours').textContent=new Set(filtered.map(getCircuit)).size;
+  $('stat-players').textContent=new Set(filtered.flatMap(m=>[m.player1_id,m.player2_id].filter(x=>x!=null).map(x=>m.tour+':'+x))).size;
+  $('stat-n').textContent=$('n').value;
   if (!filtered.length) {
     const message = document.createElement('p');
 
@@ -213,7 +217,7 @@ async function compare(match, scroll = true) {
   element.hidden = false;
   element.textContent = '⏳ Chargement des historiques...';
 
-  if (scroll) {
+  if (scroll && window.matchMedia("(max-width:900px)").matches) {
     element.scrollIntoView({
       behavior: 'smooth',
       block: 'start'
@@ -251,10 +255,7 @@ async function compare(match, scroll = true) {
     const rows = Object.entries(labels)
       .map(([key, label]) => `
         <tr>
-          <td>${esc(label)}</td>
-          ${results.map(result => `
-            <td>${esc(result.stats[key])}</td>
-          `).join('')}
+          <td>${esc(results[0].stats[key])}</td><td>${esc(label)}</td><td>${esc(results[1].stats[key])}</td>
         </tr>
       `).join('');
 
@@ -266,12 +267,12 @@ async function compare(match, scroll = true) {
         derniers matchs disponibles.
       </p>
 
-      <div class="table-wrap">
+      <div class="table-wrap comparison-table">
         <table>
           <thead>
             <tr>
-              <th>Indicateur</th>
               <th>${esc(match.player1_name)}</th>
+              <th>Indicateur</th>
               <th>${esc(match.player2_name)}</th>
             </tr>
           </thead>
@@ -361,6 +362,7 @@ for (const id of ['tour', 'surface', 'search']) {
 }
 
 $('n').addEventListener('change', () => {
+  $('stat-n').textContent=$('n').value;
   if (selectedMatch) {
     compare(selectedMatch, false);
   }
@@ -405,6 +407,7 @@ async function loadMatches() {
     }
 
     render();
+    if(matches.length && !selectedMatch) compare(matches[0],false);
 
     $('status').textContent =
       '🟢 ' + matches.length + ' matchs disponibles';
@@ -431,3 +434,5 @@ function setLines(){ $('line').replaceChildren(...markets[$('market').value].map
 async function loadTrends(){const v=++trendsVersion; $('top').textContent='Chargement…';try{const rows=await api('/api/trends?'+new URLSearchParams({n:$('n').value,surface:$('surface').value}));if(v!==trendsVersion)return;trendRows=rows;renderTop();}catch(e){if(v===trendsVersion)$('top').textContent='Tendances indisponibles.';}}
 async function loadTracking(){ $('tracking').textContent='Chargement…';try{const rows=await api('/api/tracking');const won=rows.filter(r=>r.status==='won').length,lost=rows.filter(r=>r.status==='lost').length;const labels={won:'Gagné',lost:'Perdu',pending:'En attente',void:'Annulé'}; $('tracking').innerHTML=`<p><strong>${won} gagnés / ${lost} perdus · ${won+lost?Math.round(100*won/(won+lost))+' %':'—'}</strong> (500 derniers enregistrements maximum)</p>`+rows.map(({payload:r,status,score})=>`<article class="match-card"><strong>${esc(r.player1_name)} – ${esc(r.player2_name)}</strong><p>${esc(r.market)} · ${esc(r.direction==='over'?'Plus de / Oui':'Moins de / Non')} ${esc(r.line)} · ${esc(score)}</p><p class="${status==='won'?'win':status==='lost'?'loss':''}">${esc(labels[status])}</p></article>`).join('');}catch(e){$('tracking').textContent='Suivi indisponible.';}}
 $('market').addEventListener('change',setLines);for(const id of ['line','direction','tour','search'])$(id).addEventListener('input',renderTop);for(const id of ['n','surface'])$(id).addEventListener('change',loadTrends);$('results-btn').addEventListener('click',loadTracking);setLines();loadTrends();
+
+$('journal-results').addEventListener('click',()=>{$('results-btn').click();$('results-panel').scrollIntoView({block:'start'});});
